@@ -1,3 +1,4 @@
+// Yanis Mezine - Payroll Assignment
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -32,6 +33,9 @@ double calculateGrossPay(double,double);
 
 
 int main(){
+
+    //=========================== Input Section ==========================
+
     string employeeName ="";
     int employeeID = 0;
     getEmployeeName(employeeName);
@@ -44,6 +48,9 @@ int main(){
 
     cout << fixed << setprecision(2);
 
+
+    //=========================== Menu Section ==========================
+
     while(choice != 3){
         cout << "\nEmployee Payroll System" << endl;
         cout << "1. Update Payroll" << endl;
@@ -52,14 +59,11 @@ int main(){
         cout << "Enter your choice: ";
         cin >> choice;
 
-        if(cin.fail()){
-            cin.clear();
-            cin.ignore(10000, '\n');
-            choice = 0;
-        }
+
+        //=========================== Process Section ==========================
 
         if(choice == 1){
-            cin.ignore(10000, '\n');
+            cin.ignore();
             updatePayroll(employeeName,employeeID,hourlyRate,hoursWorked);
         }
         else if(choice == 2){
@@ -95,9 +99,7 @@ int getEmployeeID(int employeeID){
     cout << "Enter Employee ID: ";
     cin >> employeeID;
 
-    while(cin.fail() || employeeID <= 0){
-        cin.clear();
-        cin.ignore(10000, '\n');
+    while(employeeID <= 0){
         cout << "Invalid Employee ID. Please try again: ";
         cin >> employeeID;
     }
@@ -111,9 +113,7 @@ double getHourlyRate(){
     cout << "Enter Hourly Rate: ";
     cin >> hourlyRate;
 
-    while(cin.fail() || hourlyRate <= 0){
-        cin.clear();
-        cin.ignore(10000, '\n');
+    while(hourlyRate <= 0){
         cout << "Invalid Hourly Rate. Please try again: ";
         cin >> hourlyRate;
     }
@@ -127,9 +127,7 @@ double getHoursWorked(){
     cout << "Enter Hours Worked: ";
     cin >> hoursWorked;
 
-    while(cin.fail() || hoursWorked < 0 || hoursWorked > 168){
-        cin.clear();
-        cin.ignore(10000, '\n');
+    while(hoursWorked < 0 || hoursWorked > 168){
         cout << "Invalid Hours. Please enter between 0 and 168: ";
         cin >> hoursWorked;
     }
