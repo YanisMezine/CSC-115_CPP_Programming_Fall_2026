@@ -1,5 +1,4 @@
-
- // Yanis Mezine - Scientific Calculator Assignment
+// Yanis Mezine - Scientific Calculator Assignment
 #include <iostream>
 #include <iomanip>
 #include <cmath>
